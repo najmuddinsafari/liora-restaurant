@@ -525,6 +525,12 @@ html[lang="fa"] .float-bar.is-empty b{font-size:1.34rem;line-height:1.35}
 .brand>span:last-child{min-width:0;overflow:hidden}
 .brand .bname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 a[href^="tel:"],a[href^="mailto:"]{unicode-bidi:isolate;overflow-wrap:anywhere}
+/* Phone number always reads left-to-right, even inside Persian RTL text */
+.phone-num{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.nav-call .phone-num{font-weight:700}
+.info-row a .phone-num{font-size:1.2rem;font-weight:700;color:#fff;line-height:1.5}
+.info-row a:hover .phone-num{color:var(--gold)}
+footer .phone-num{font-size:1.06rem;font-weight:700}
 .marquee,.rev-viewport{direction:ltr}
 html[lang="fa"] .rev-slide{direction:rtl}
 html[lang="fa"] .marquee-track span{direction:rtl}
@@ -679,7 +685,7 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
       <a href="#reviews" data-nav="reviews">Reviews</a>
       <a href="#reserve" data-nav="reserve">Reserve</a>
     </nav>
-    <a class="nav-call" href="tel:+93779528228"><svg class="ic-sm"><use href="#i-phone"/></svg> +93 779 528 228</a>
+    <a class="nav-call" href="tel:+93779528228"><svg class="ic-sm"><use href="#i-phone"/></svg> <bdi class="phone-num" dir="ltr">+93 779 528 228</bdi></a>
     <div class="lang-switch" role="group" aria-label="Language / زبان"><button type="button" data-set-lang="en" class="on">EN</button><button type="button" data-set-lang="fa" class="lang-fa">فارسی</button></div>
     <button class="cart-btn" id="openCart" data-i18n-aria="ariaCart" aria-label="Open your order">
       <svg class="ic-sm"><use href="#i-bag"/></svg><span class="cb-label" data-i18n="navOrder">Order</span>
@@ -704,7 +710,7 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
   </nav>
   <div class="m-cta">
     <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> <span data-i18n="orderWa">Order on WhatsApp</span></a>
-    <a class="btn btn-ghost" href="tel:+93779528228"><svg class="ic"><use href="#i-phone"/></svg> <span data-i18n="callBtn">Call +93 779 528 228</span></a>
+    <a class="btn btn-ghost" href="tel:+93779528228"><svg class="ic"><use href="#i-phone"/></svg> <span data-i18n-html="callBtn">Call <bdi class="phone-num" dir="ltr">+93 779 528 228</bdi></span></a>
   </div>
 </div>
 
@@ -901,7 +907,7 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
           <h3 data-i18n="visitH">Visit us</h3>
           <p class="info-sub" data-i18n="infoSub">Walk-ins welcome — or order ahead and skip the wait.</p>
           <div class="info-row"><span class="ic-box"><svg class="ic"><use href="#i-pin"/></svg></span><div><b data-i18n="addrLabel">Address</b><span data-i18n="addressVal">Main Bazaar Road, Taloqan, Takhar, Afghanistan</span></div></div>
-          <div class="info-row"><span class="ic-box"><svg class="ic"><use href="#i-phone"/></svg></span><div><b data-i18n="callLabel">Call us</b><a href="tel:+93779528228">+93 779 528 228</a></div></div>
+          <div class="info-row"><span class="ic-box"><svg class="ic"><use href="#i-phone"/></svg></span><div><b data-i18n="callLabel">Call us</b><a href="tel:+93779528228"><bdi class="phone-num" dir="ltr">+93 779 528 228</bdi></a></div></div>
           <div class="info-row"><span class="ic-box"><svg class="ic"><use href="#i-chat"/></svg></span><div><b data-i18n="waLabel">WhatsApp orders</b><a id="contactWa" href="#" target="_blank" rel="noopener" data-i18n="chatKitchen">Chat with the kitchen</a></div></div>
           <div class="info-row"><span class="ic-box"><svg class="ic"><use href="#i-mail"/></svg></span><div><b data-i18n="emailLabel">Email</b><a href="mailto:najmuddinsafari48@gmail.com">najmuddinsafari48@gmail.com</a></div></div>
           <div class="info-row"><span class="ic-box"><svg class="ic"><use href="#i-clock"/></svg></span>
@@ -996,7 +1002,7 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
         <h4 data-i18n="footContact">Contact</h4>
         <ul>
           <li data-i18n="addressVal">Main Bazaar Road, Taloqan, Takhar, Afghanistan</li>
-          <li><a href="tel:+93779528228">+93 779 528 228</a></li>
+          <li><a href="tel:+93779528228"><bdi class="phone-num" dir="ltr">+93 779 528 228</bdi></a></li>
           <li><a href="mailto:najmuddinsafari48@gmail.com">najmuddinsafari48@gmail.com</a></li>
           <li data-i18n="footOpen">Open daily from 11:30 AM</li>
         </ul>
@@ -1120,7 +1126,7 @@ en: {
   title:"Liora — Grill & Kitchen",
   metaDesc:"Liora — charcoal grill, hand-folded dumplings and slow-cooked saffron rice. Order on WhatsApp or reserve a table.",
   nav_about:"About", nav_signature:"Signature", nav_menu:"Menu", nav_gallery:"Gallery", nav_reviews:"Reviews", nav_reserve:"Reserve",
-  navOrder:"Order", orderWa:"Order on WhatsApp", callBtn:"Call +93 779 528 228",
+  navOrder:"Order", orderWa:"Order on WhatsApp", callBtn:'Call <bdi class="phone-num" dir="ltr">+93 779 528 228</bdi>',
   ariaCart:"Open your order", ariaMenu:"Open menu", ariaCloseMenu:"Close menu", ariaCloseCart:"Close order",
   ariaPrevReview:"Previous review", ariaNextReview:"Next review",
   ariaClosePhoto:"Close photo", ariaPrevPhoto:"Previous photo", ariaNextPhoto:"Next photo",
@@ -1207,7 +1213,7 @@ fa: {
   title:"لیورا — کباب و آشپزخانه",
   metaDesc:"لیورا — کباب ذغالی، منتو و آشک دست‌ساز و قابلی پلوی زعفرانی. با واتس‌اپ سفارش بدهید یا میز رزرو کنید.",
   nav_about:"دربارهٔ ما", nav_signature:"غذاهای ویژه", nav_menu:"منو", nav_gallery:"گالری", nav_reviews:"نظرات مشتریان", nav_reserve:"رزرو میز",
-  navOrder:"سفارش", orderWa:"سفارش با واتس‌اپ", callBtn:"زنگ بزنید: +93 779 528 228",
+  navOrder:"سفارش", orderWa:"سفارش با واتس‌اپ", callBtn:'زنگ بزنید: <bdi class="phone-num" dir="ltr">+93 779 528 228</bdi>',
   ariaCart:"سفارش شما را باز کنید", ariaMenu:"منو را باز کنید", ariaCloseMenu:"منو را ببندید", ariaCloseCart:"سفارش را ببندید",
   ariaPrevReview:"نظر قبلی", ariaNextReview:"نظر بعدی",
   ariaClosePhoto:"عکس را ببندید", ariaPrevPhoto:"عکس قبلی", ariaNextPhoto:"عکس بعدی",
