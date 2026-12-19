@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16100b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liora — Grill &amp; Kitchen">
+<meta property="og:title" content="Liora — Grill &amp; Kitchen">
+<meta property="og:description" content="Charcoal grill, hand-folded dumplings and slow-cooked saffron rice in Taloqan. Order on WhatsApp or reserve a table.">
+<meta property="og:url" content="https://liora-restaurant.onrender.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Liora — Grill &amp; Kitchen">
+<meta name="twitter:description" content="Charcoal grill, hand-folded dumplings and slow-cooked saffron rice in Taloqan. Order on WhatsApp or reserve a table.">
 <meta name="description" content="Liora — charcoal grill, hand-folded dumplings and slow-cooked saffron rice. Order on WhatsApp or reserve a table.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23f6e2ac%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23e3ac52%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23b97e26%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2316100b%27%2F%3E%3Cg%20transform%3D%27translate%2814%203%29%20scale%280.62%29%27%20fill%3D%27url%28%23g%29%27%3E%3Cpath%20d%3D%27M32%203%20C21%2015%2010%2031%207%2049%20C5%2063%2010%2077%2019%2086%20C13%2072%2013.5%2056%2019%2042%20C24%2029%2029.5%2016%2032%203%20Z%27%2F%3E%3Cpath%20d%3D%27M37%2016%20C30%2028%2021%2040%2018%2054%20C16%2065%2019%2076%2026%2083%20C21%2070%2023%2056%2029%2044%20C33%2035%2036%2026%2037%2016%20Z%27%2F%3E%3Cpath%20d%3D%27M43%2032%20C47%2044%2047%2057%2040%2068%20C33%2078%2025%2086%2018%2091%20L50%2091%20L55%2084.5%20L26%2086%20C32%2078%2038.5%2069%2040.5%2058%20C42%2048%2042.5%2040%2043%2032%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{if(localStorage.getItem("sh-lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
@@ -350,7 +359,7 @@ form.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)
 @media (max-width:640px){.travel-panel{padding:20px 16px}.mode-card{padding:16px 14px;min-height:122px}.mode-name{font-size:1.3rem}.map-layout .map-frame{height:320px}}
 
 /* ---------- Footer ---------- */
-footer{background:var(--coal);color:#c9b18c;padding:76px 0 0;overflow:hidden}
+footer{background:var(--coal);color:#c9b18c;padding:76px 0 118px;overflow:hidden}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:60px}
 footer h4{color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.4rem;margin:0 0 18px;font-weight:700}
 footer p{margin:14px 0 0;font-size:1rem;max-width:36ch}
@@ -401,6 +410,7 @@ footer a:hover{color:var(--gold);padding-inline-start:5px}
 /* ---------- Floating buttons ---------- */
 .wa-float{position:fixed;inset-inline-end:20px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 16px 36px -8px rgba(20,140,70,.65);text-decoration:none;transition:transform .3s var(--ease),opacity .3s}
 .wa-float:hover{transform:translateY(-3px) scale(1.05)}
+.wa-float.wa-hidden{opacity:0;pointer-events:none;transform:translateY(14px)}
 .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(31,170,85,.5);animation:pulse 2.4s infinite}
 /* Sticky bottom order bar: always fully visible, whole bar is one tap target.
    Empty cart -> scrolls to the menu; items in cart -> opens the cart drawer. */
@@ -738,7 +748,7 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
       <svg class="ic-sm"><use href="#i-bag"/></svg><span class="cb-label" data-i18n="navOrder">Order</span>
       <span class="cart-count" id="cartCount">0</span>
     </button>
-    <button class="burger" id="burger" data-i18n-aria="ariaMenu" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mMenu" data-i18n-aria="ariaMenu" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
@@ -770,7 +780,7 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
     </div>
     <div class="wrap hero-in">
       <div class="hero-logo hero-fade" aria-hidden="true"><span class="brand hero-brand"><span class="mark"><svg><use href="#i-logo"/></svg></span><span><span class="bname">LIORA</span><small>Grill &amp; Kitchen</small></span></span></div>
-      <span class="open-badge hero-fade" id="openBadge"><span class="dot"></span><span id="openText">Open now · Kitchen until 10:30 PM</span></span>
+      <span class="open-badge hero-fade" id="openBadge"><span class="dot"></span><span id="openText">Open daily · Order on WhatsApp</span></span>
       <p class="eyebrow hero-fade d1" data-i18n="heroEyebrow">🍢 Charcoal Grill · Handmade Daily</p>
       <h1>
         <span class="line"><span data-i18n="heroH1a">Grilled over fire,</span></span>
@@ -1084,7 +1094,7 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
   </div>
 </aside>
 
-<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" data-i18n-aria="orderWa" aria-label="Order on WhatsApp">
+<a class="wa-float wa-hidden" id="waFloat" href="#" target="_blank" rel="noopener" data-i18n-aria="orderWa" aria-label="Order on WhatsApp">
   <svg class="ic" style="width:28px;height:28px"><use href="#i-chat"/></svg>
 </a>
 
@@ -1511,8 +1521,19 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* WhatsApp buttons are localized in applyLang() */
 
 /* ---------- Open-now badge + today's hours ---------- */
+function kabulNow(){
+  /* Restaurant hours are Kabul time, wherever the visitor is. */
+  try {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone:"Asia/Kabul", weekday:"short", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());
+    var o = {}; parts.forEach(function(x){ o[x.type] = x.value; });
+    var days = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
+    return { day: days[o.weekday], tm: (parseInt(o.hour,10) % 24) + parseInt(o.minute,10)/60 };
+  } catch (e) {
+    var n = new Date(); return { day: n.getDay(), tm: n.getHours() + n.getMinutes()/60 };
+  }
+}
 function renderOpenBadge(){
-  var now = new Date(), day = now.getDay(), tm = now.getHours() + now.getMinutes()/60;
+  var kn = kabulNow(), day = kn.day, tm = kn.tm;
   var today = HOURS[day], badge = $("openBadge"), txt = $("openText");
   badge.classList.remove("closed");
   if (tm >= today[0] && tm < today[1]){
@@ -1525,20 +1546,30 @@ function renderOpenBadge(){
   }
 }
 (function(){
-  var day = new Date().getDay();
+  var day = kabulNow().day;
   Array.prototype.forEach.call(document.querySelectorAll("#hoursTable tr"), function(tr){
     if (tr.getAttribute("data-days").split(",").indexOf(String(day)) > -1) tr.classList.add("today");
   });
 })();
 
+setInterval(renderOpenBadge, 60000);
+
 /* ---------- Nav: glass on scroll, active link, mobile menu ---------- */
 var nav = $("nav");
-function onScrollNav(){ nav.classList.toggle("scrolled", window.scrollY > 40); }
+function onScrollNav(){
+  nav.classList.toggle("scrolled", window.scrollY > 40);
+  /* Keep the floating WhatsApp button off the hero CTAs; show it once scrolling. */
+  $("waFloat").classList.toggle("wa-hidden", window.scrollY < window.innerHeight * 0.6);
+}
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && mMenu.classList.contains("open")) setMenu(false);
+});
 window.addEventListener("scroll", onScrollNav, { passive:true }); onScrollNav();
 
 var mMenu = $("mMenu");
 function setMenu(open){
   mMenu.classList.toggle("open", open);
+  $("burger").setAttribute("aria-expanded", String(open));
   mMenu.setAttribute("aria-hidden", String(!open));
   document.body.style.overflow = open ? "hidden" : "";
   Array.prototype.forEach.call(mMenu.querySelectorAll("nav a"), function(a, i){
