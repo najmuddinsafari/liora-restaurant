@@ -309,6 +309,15 @@ form.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)
 .hours tr.today td{color:var(--gold)}
 .hours tr.today td:last-child{color:var(--gold)}
 .info-card .btn{width:100%;margin-top:24px;position:relative}
+.map-block{margin-top:clamp(28px,4vw,48px);background:var(--coal);border-radius:var(--r-lg);padding:clamp(22px,3.5vw,36px);box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.map-block::before{content:"";position:absolute;inset:-120px auto auto -80px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(227,172,82,.28);box-shadow:0 0 0 34px rgba(227,172,82,.05),0 0 0 72px rgba(227,172,82,.04);pointer-events:none}
+.map-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-bottom:22px;position:relative}
+.map-head h3{color:#fff;font-size:clamp(1.8rem,3.4vw,2.3rem);display:flex;align-items:center;gap:12px}
+.map-head h3 .ic{color:var(--gold);width:26px;height:26px}
+.map-head p{color:#c9b18c;margin:6px 0 0;max-width:56ch}
+.map-frame{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(227,172,82,.4);height:clamp(300px,42vw,400px);background:var(--coal2)}
+.map-frame iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:640px){.map-head .btn{width:100%}.map-frame{height:320px}}
 
 /* ---------- Footer ---------- */
 footer{background:var(--coal);color:#c9b18c;padding:76px 0 0;overflow:hidden}
@@ -857,6 +866,19 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
           <a class="btn btn-wa" id="infoWa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> <span data-i18n="orderWa">Order on WhatsApp</span></a>
         </aside>
       </div>
+
+      <div class="map-block" data-reveal="up">
+        <div class="map-head">
+          <div>
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="mapH">Find us in Takhar</span></h3>
+            <p data-i18n="mapP">We are in Takhar, Afghanistan — explore the map, or get directions straight to us.</p>
+          </div>
+          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Taloqan%2C+Takhar%2C+Afghanistan" target="_blank" rel="noopener"><svg class="ic flip" aria-hidden="true"><use href="#i-arrow"/></svg> <span data-i18n="directionsBtn">Get Directions</span></a>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=Taloqan,+Takhar,+Afghanistan&amp;output=embed" title="Map of Taloqan, Takhar, Afghanistan" data-i18n-title="mapTitle" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -1055,6 +1077,8 @@ en: {
   hoursD1:"Monday – Thursday", hoursT1:"11:30 AM – 10:00 PM",
   hoursD2:"Friday – Saturday", hoursT2:"11:30 AM – 11:00 PM",
   hoursD3:"Sunday", hoursT3:"12:00 PM – 9:30 PM",
+  mapH:"Find us in Takhar", mapP:"We are in Takhar, Afghanistan — explore the map, or get directions straight to us.",
+  directionsBtn:"Get Directions", mapTitle:"Map of Taloqan, Takhar, Afghanistan",
   footP:"Charcoal grill & kitchen serving family recipes since 2012. Dine in, pick up, or get it delivered hot.",
   footExplore:"Explore", footAbout:"About us", footSig:"Signature dishes", footReserve:"Reserve a table",
   footOrder:"Order", footOrderOnline:"Order online", footWaOrder:"WhatsApp ordering",
@@ -1132,6 +1156,8 @@ fa: {
   hoursD1:"دوشنبه تا پنجشنبه", hoursT1:"۱۱:۳۰ صبح تا ۱۰:۰۰ شب",
   hoursD2:"جمعه تا شنبه", hoursT2:"۱۱:۳۰ صبح تا ۱۱:۰۰ شب",
   hoursD3:"یکشنبه", hoursT3:"۱۲:۰۰ ظهر تا ۹:۳۰ شب",
+  mapH:"ما را در تخار پیدا کنید", mapP:"ما در تخار، افغانستان هستیم — نقشه را ببینید یا مستقیم مسیر را تا پیش ما پیدا کنید.",
+  directionsBtn:"مسیر را ببین", mapTitle:"نقشهٔ تالقان، تخار، افغانستان",
   footP:"کباب و آشپزخانه‌ای با دستورهای خانوادگی از سال ۲۰۱۲. همین‌جا بخورید، تحویل بگیرید یا داغ به خانه‌تان می‌رسانیم.",
   footExplore:"بخش‌ها", footAbout:"دربارهٔ ما", footSig:"غذاهای ویژه", footReserve:"رزرو میز",
   footOrder:"سفارش", footOrderOnline:"سفارش آنلاین", footWaOrder:"سفارش با واتس‌اپ",
@@ -1272,6 +1298,9 @@ function applyLang(lang){
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function(el){
     el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-title]"), function(el){
+    el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
   });
   Array.prototype.forEach.call(document.querySelectorAll(".bname"), function(el){ el.textContent = t("brand"); });
   Array.prototype.forEach.call(document.querySelectorAll(".brand small"), function(el){ el.textContent = t("brandSub"); });
