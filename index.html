@@ -673,12 +673,10 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
 <style>.reveal,.gal-item,img{opacity:1!important;transform:none!important}</style>
 <style id="liora-animated-dishes">
 @keyframes dishFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes dishZoom{0%,100%{scale:1}50%{scale:1.07}}
 @keyframes steamRise{0%{opacity:0;transform:translateY(6px) scaleX(1)}35%{opacity:.85}100%{opacity:0;transform:translateY(-26px) scaleX(1.6)}}
 .dish{animation:dishFloat 5.5s ease-in-out infinite}
 .menu-grid .dish:nth-child(2n){animation-delay:-1.8s}
 .menu-grid .dish:nth-child(3n){animation-delay:-3.4s}
-.dish .ph img{animation:dishZoom 9s ease-in-out infinite}
 .dish .ph{position:relative}
 .dish .ph::after{content:"";position:absolute;left:50%;top:16%;width:34px;height:52px;margin-left:-17px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);filter:blur(5px);animation:steamRise 3.2s ease-in-out infinite;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dish,.dish .ph img,.dish .ph::after{animation:none}}
