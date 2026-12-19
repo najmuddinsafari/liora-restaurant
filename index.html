@@ -981,7 +981,7 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
         </div>
         <div class="map-layout">
           <div class="map-frame">
-            <iframe src="https://www.google.com/maps?q=36.73605,69.53451&amp;z=15&amp;output=embed" title="Map of Main Bazaar, Taloqan, Takhar, Afghanistan" data-i18n-title="mapTitle" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="lioraMapFrame" src="https://www.google.com/maps?q=36.73605,69.53451&amp;z=15&amp;output=embed" title="Map of Main Bazaar, Taloqan, Takhar, Afghanistan" data-i18n-title="mapTitle" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
           <div class="travel-panel">
             <h4 data-i18n="travelH">How will you come?</h4>
@@ -2166,6 +2166,33 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), funct
   btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-set-lang")); });
 });
 applyLang(LANG);
+</script>
+
+<script>
+(function(){
+  var DEST='36.73605,69.53451';
+  var MODES={car:'driving',moto:'driving',bike:'bicycling',walk:'walking'};
+  window.lioraDrawRoute=function(lat,lon,mode){
+    var f=document.getElementById('lioraMapFrame'); if(!f) return;
+    f.src='https://www.google.com/maps?saddr='+lat+','+lon+'&daddr='+DEST+
+          '&dirflg='+(mode==='walk'?'w':mode==='bike'?'b':'d')+'&output=embed';
+    f.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  function locate(mode){
+    if(!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      window.lioraDrawRoute(pos.coords.latitude,pos.coords.longitude,mode);
+    },function(){},{enableHighAccuracy:true,timeout:10000});
+  }
+  document.querySelectorAll('.mode-card').forEach(function(card){
+    card.addEventListener('click',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      locate(card.getAttribute('data-mode'));
+    },true);
+  });
+  var calc=document.getElementById('calcBtn');
+  if(calc) calc.addEventListener('click',function(){ locate('car'); });
+})();
 </script>
 </body>
 </html>
