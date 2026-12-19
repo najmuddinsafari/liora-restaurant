@@ -2843,7 +2843,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   function init(){
     if(map||!window.L) return;
     map=L.map('lioraMap',{scrollWheelZoom:false}).setView(DEST,16);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+    L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{attribution:'© Google'}).addTo(map);
     L.marker(DEST).addTo(map).bindPopup('Liora — Main Bazaar').openPopup();
     setTimeout(function(){map.invalidateSize()},500);
   }
