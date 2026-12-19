@@ -358,7 +358,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
 footer a{text-decoration:none;font-size:1rem;transition:color .25s,padding-left .25s}
 footer a:hover{color:var(--gold);padding-inline-start:5px}
 .foot-word{font-family:"Jost",sans-serif;font-weight:300;font-size:clamp(2.5rem,11vw,10.5rem);line-height:.92;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(227,172,82,.4);letter-spacing:.22em;white-space:nowrap;user-select:none;margin-bottom:-.12em}
-.foot-base{border-top:1px solid rgba(255,255,255,.12);padding:24px 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:.92rem;position:relative;background:var(--coal)}
+.foot-base{border-top:1px solid rgba(255,255,255,.12);padding:24px 0 calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:.92rem;position:relative;background:var(--coal)}
 </style>
 <style>
 /* ---------- Cart drawer ---------- */
@@ -399,19 +399,33 @@ footer a:hover{color:var(--gold);padding-inline-start:5px}
 .addr-wrap.show{display:flex}
 
 /* ---------- Floating buttons ---------- */
-.wa-float{position:fixed;inset-inline-end:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 16px 36px -8px rgba(20,140,70,.65);text-decoration:none;transition:transform .3s var(--ease),opacity .3s}
+.wa-float{position:fixed;inset-inline-end:20px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 16px 36px -8px rgba(20,140,70,.65);text-decoration:none;transition:transform .3s var(--ease),opacity .3s}
 .wa-float:hover{transform:translateY(-3px) scale(1.05)}
 .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(31,170,85,.5);animation:pulse 2.4s infinite}
-body.has-cart .wa-float{opacity:0;pointer-events:none;transform:translateY(16px)}
-.float-bar{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:95;background:var(--coal);color:#fff;border-radius:999px;padding-block:9px;padding-inline:26px 9px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 22px 44px -12px rgba(0,0,0,.55);transform:translateY(130%);transition:transform .5s var(--ease)}
-.float-bar.show{transform:none}
-.float-bar b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;line-height:1;display:block}
-.float-bar span{color:#d9c4a3;font-size:.85rem;display:block;line-height:1.25}
-.float-bar button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:background .25s}
-.float-bar button:hover{background:var(--green-d)}
+/* Sticky bottom order bar: always fully visible, whole bar is one tap target.
+   Empty cart -> scrolls to the menu; items in cart -> opens the cart drawer. */
+.float-bar{position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:95;background:linear-gradient(150deg,var(--coal2),var(--coal));border:1px solid rgba(227,172,82,.5);color:#fff;border-radius:999px;padding-block:8px;padding-inline:24px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;text-align:start;box-shadow:0 22px 44px -12px rgba(0,0,0,.55);transition:transform .25s var(--ease),box-shadow .25s}
+.float-bar:hover{transform:translateX(-50%) translateY(-2px);box-shadow:0 28px 50px -12px rgba(0,0,0,.6)}
+.float-bar:active{transform:translateX(-50%) scale(.985)}
+.float-bar:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fb-main{min-width:0}
+.float-bar b{font-family:"Cormorant Garamond",serif;font-size:1.55rem;line-height:1.1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.float-bar.is-empty b{font-size:1.42rem}
+html[lang="fa"] .float-bar.is-empty b{font-size:1.34rem;line-height:1.35}
+.float-bar .fb-sub{color:#d9c4a3;font-size:.86rem;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-cta{background:var(--green);color:#fff;border-radius:999px;padding:15px 24px;font-weight:700;display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap;transition:background .25s}
+.float-bar:hover .fb-cta{background:var(--green-d)}
+@media (max-width:640px){
+  .float-bar{padding-inline:18px 7px;min-height:64px}
+  .float-bar b{font-size:1.4rem}
+  .float-bar.is-empty b{font-size:1.22rem}
+  html[lang="fa"] .float-bar.is-empty b{font-size:1.22rem}
+  .fb-cta{padding:13px 17px}
+  .wa-float{inset-inline-end:16px;width:58px;height:58px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 
 /* ---------- Toast & lightbox ---------- */
-.toast{position:fixed;left:50%;bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,18px);background:var(--coal);color:#f7ead6;border:1px solid rgba(227,172,82,.45);border-radius:999px;padding:13px 24px;font-weight:600;font-size:.95rem;z-index:150;opacity:0;pointer-events:none;transition:.35s var(--ease);max-width:92vw;text-align:center;box-shadow:var(--shadow);display:flex;align-items:center;gap:9px}
+.toast{position:fixed;left:50%;bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,18px);background:var(--coal);color:#f7ead6;border:1px solid rgba(227,172,82,.45);border-radius:999px;padding:13px 24px;font-weight:600;font-size:.95rem;z-index:150;opacity:0;pointer-events:none;transition:.35s var(--ease);width:max-content;max-width:92vw;text-align:center;box-shadow:var(--shadow);display:flex;align-items:center;gap:9px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast .ic-sm{color:#4ade80}
 .lightbox{position:fixed;inset:0;background:rgba(12,7,3,.95);backdrop-filter:blur(8px);z-index:160;display:none;place-items:center;padding:24px}
@@ -1021,10 +1035,10 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
   <svg class="ic" style="width:28px;height:28px"><use href="#i-chat"/></svg>
 </a>
 
-<div class="float-bar" id="floatBar">
-  <div><b id="floatTotal">$0.00</b><span id="floatCount">0 items</span></div>
-  <button id="floatOpen"><span data-i18n="viewOrder">View Order</span> <svg class="ic-sm flip"><use href="#i-arrow"/></svg></button>
-</div>
+<button type="button" class="float-bar is-empty" id="floatBar" aria-label="View the menu and order">
+  <span class="fb-main"><b id="floatTitle">View menu &amp; order</b><span class="fb-sub" id="floatSub">Fresh from the charcoal grill</span></span>
+  <span class="fb-cta"><span id="floatCta">Menu</span> <svg class="ic-sm flip"><use href="#i-arrow"/></svg></span>
+</button>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -1163,6 +1177,8 @@ en: {
   footWord:"LIORA",
   drawerTitle:"Your Order", pickup:"Pickup", delivery:"Delivery", totalLabel:"Total",
   cNameLabel:"Your name", cAddrLabel:"Delivery address *", sendOrder:"Send Order on WhatsApp", viewOrder:"View Order",
+  floatEmptyCta:"View menu & order", floatEmptySub:"Fresh from the charcoal grill", floatMenuPill:"Menu",
+  ariaFloatEmpty:"View the menu and order", ariaFloatCart:"Open your order, {count} {items}, total {total}",
   signatureDish:"Signature Dish", add:"Add +", addToOrder:"Add to Order", added:"Added", orderBtn:"Order",
   each:"each", remove:"Remove", browseMenu:"Browse the Menu",
   emptyTitle:"Your order is empty",
@@ -1248,6 +1264,8 @@ fa: {
   footWord:"لیورا",
   drawerTitle:"سفارش شما", pickup:"تحویل حضوری", delivery:"رساندن", totalLabel:"مجموع",
   cNameLabel:"نام شما", cAddrLabel:"آدرس رساندن *", sendOrder:"ارسال سفارش با واتس‌اپ", viewOrder:"دیدن سفارش",
+  floatEmptyCta:"منو را ببین و سفارش بده", floatEmptySub:"تازه از روی ذغال، دست‌ساز", floatMenuPill:"منو",
+  ariaFloatEmpty:"منو را ببینید و سفارش بدهید", ariaFloatCart:"سفارش شما را باز کنید، {count} {items}، مجموع {total}",
   signatureDish:"غذای ویژه", add:"اضافه +", addToOrder:"به سفارش اضافه کنید", added:"اضافه شد", orderBtn:"سفارش",
   each:"هر دانه", remove:"حذف", browseMenu:"دیدن منو",
   emptyTitle:"سفارش شما خالی است",
@@ -1745,10 +1763,22 @@ function renderCart(){
   var n = cartCount(), total = cartTotal();
   $("cartCount").textContent = fmtNum(n);
   $("cartTotal").textContent = money(total);
-  $("floatTotal").textContent = money(total);
-  $("floatCount").textContent = fmtNum(n) + " " + (n===1 ? t("item") : t("items")) + " · " + t("tapReview");
-  $("floatBar").classList.toggle("show", n > 0);
-  document.body.classList.toggle("has-cart", n > 0);
+  /* Sticky bottom bar: always visible. Empty -> menu call to action;
+     with items -> live count + total, tap opens the cart drawer. */
+  var bar = $("floatBar");
+  bar.classList.toggle("is-empty", n === 0);
+  bar.classList.toggle("has-items", n > 0);
+  if (n === 0){
+    $("floatTitle").textContent = t("floatEmptyCta");
+    $("floatSub").textContent = t("floatEmptySub");
+    $("floatCta").textContent = t("floatMenuPill");
+    bar.setAttribute("aria-label", t("ariaFloatEmpty"));
+  } else {
+    $("floatTitle").textContent = money(total);
+    $("floatSub").textContent = fmtNum(n) + " " + (n===1 ? t("item") : t("items")) + " · " + t("tapReview");
+    $("floatCta").textContent = t("viewOrder");
+    bar.setAttribute("aria-label", t("ariaFloatCart", { count: fmtNum(n), items: n===1 ? t("item") : t("items"), total: money(total) }));
+  }
   $("sendOrder").disabled = n === 0;
   $("drawerSub").textContent = n === 0
     ? t("drawerSubEmpty")
@@ -1805,7 +1835,10 @@ function closeCart(){
   document.body.style.overflow = "";
 }
 $("openCart").addEventListener("click", openCart);
-$("floatOpen").addEventListener("click", openCart);
+$("floatBar").addEventListener("click", function(){
+  if (cartCount() > 0){ openCart(); return; }
+  document.getElementById("menu").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+});
 $("closeCart").addEventListener("click", closeCart);
 $("overlay").addEventListener("click", closeCart);
 document.addEventListener("keydown", function(e){
