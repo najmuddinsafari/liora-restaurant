@@ -317,10 +317,35 @@ form.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)
 .map-head p{color:#c9b18c;margin:6px 0 0;max-width:56ch}
 .map-frame{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(227,172,82,.4);height:clamp(300px,42vw,400px);background:var(--coal2)}
 .map-frame iframe{width:100%;height:100%;border:0;display:block}
-.map-cta{display:flex;flex-direction:column;gap:10px;align-items:stretch;flex:0 1 420px;position:relative}
-.map-cta .btn{padding:18px 34px;font-size:1.08rem}
-.map-note{color:#e8d7ba;text-align:center;margin:0;font-size:.95rem;line-height:1.6}
-@media (max-width:640px){.map-cta{flex:1 1 100%}.map-head .btn{width:100%;white-space:normal;text-align:center}.map-frame{height:320px}}
+.map-layout{display:grid;grid-template-columns:1.22fr .92fr;gap:22px;align-items:stretch;position:relative}
+.map-layout .map-frame{height:auto;min-height:440px}
+.travel-panel{background:linear-gradient(160deg,rgba(227,172,82,.14),rgba(255,255,255,.03) 55%);border:1px solid rgba(227,172,82,.38);border-radius:var(--r-md);padding:24px;display:flex;flex-direction:column}
+.travel-panel h4{color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.75rem;font-weight:700;margin:0;line-height:1.2}
+.travel-sub{color:#d9c4a3;margin:8px 0 20px;font-size:.98rem;line-height:1.7}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-decoration:none;background:rgba(22,16,11,.55);border:1.5px solid rgba(227,172,82,.24);border-radius:18px;padding:18px;min-height:128px;transition:transform .3s var(--ease),border-color .3s,background .3s,box-shadow .3s}
+.mode-card:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(227,172,82,.12);box-shadow:0 16px 32px -14px rgba(0,0,0,.65)}
+.mode-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mode-card.selected{border-color:var(--gold);background:linear-gradient(150deg,rgba(227,172,82,.3),rgba(196,123,30,.14));box-shadow:0 16px 34px -14px rgba(196,123,30,.75)}
+.mode-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold),var(--accent));color:#2a1802;flex:none;box-shadow:0 10px 22px -8px rgba(196,123,30,.8)}
+.mode-ic svg{width:29px;height:29px}
+.mode-name{color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;line-height:1.15}
+.mode-time{color:var(--gold);font-weight:700;font-size:1rem;line-height:1.4}
+.mode-time small{display:block;color:#c9b18c;font-weight:500;font-size:.85rem}
+.calc-btn{width:100%;margin-top:18px;padding:17px 24px;font-size:1.05rem;white-space:normal;text-align:center}
+.calc-btn[disabled]{opacity:.65;cursor:wait;transform:none}
+.calc-spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(42,24,2,.3);border-top-color:#2a1802;animation:calcSpin .8s linear infinite;flex:none}
+@keyframes calcSpin{to{transform:rotate(360deg)}}
+.travel-result{margin-top:18px;border-top:1px dashed rgba(227,172,82,.4);padding-top:18px;display:none}
+.travel-result.show{display:block;animation:cardIn .55s var(--ease) both}
+.travel-dist{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.travel-dist b{font-family:"Cormorant Garamond",serif;font-size:2.6rem;line-height:1;color:var(--gold);font-weight:700}
+.travel-dist span{color:#f3e4cb;font-size:1.05rem;font-weight:600}
+.travel-note{color:#c9b18c;margin:10px 0 0;font-size:.94rem;line-height:1.75}
+.travel-err{display:none;margin-top:16px;background:rgba(179,38,30,.16);border:1px solid rgba(255,150,140,.45);color:#ffd9d4;border-radius:14px;padding:14px 16px;font-size:.96rem;line-height:1.75}
+.travel-err.show{display:block;animation:cardIn .45s var(--ease) both}
+@media (max-width:900px){.map-layout{grid-template-columns:1fr}.travel-panel{order:-1}.map-layout .map-frame{min-height:0;height:340px}}
+@media (max-width:640px){.travel-panel{padding:20px 16px}.mode-card{padding:16px 14px;min-height:122px}.mode-name{font-size:1.3rem}.map-layout .map-frame{height:320px}}
 
 /* ---------- Footer ---------- */
 footer{background:var(--coal);color:#c9b18c;padding:76px 0 0;overflow:hidden}
@@ -498,7 +523,9 @@ html[lang="fa"] .sig-price,html[lang="fa"] .price-chip,html[lang="fa"] .cart-emp
 html[lang="fa"] .total-row b,html[lang="fa"] .float-bar b,html[lang="fa"] .cart-item .line-total,
 html[lang="fa"] .rev-slide blockquote,html[lang="fa"] .foot-word,html[lang="fa"] footer h4,
 html[lang="fa"] .step .n,html[lang="fa"] .about-media .since b,html[lang="fa"] .gal button::after,
-html[lang="fa"] .lightbox figcaption{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400}
+html[lang="fa"] .lightbox figcaption,html[lang="fa"] .travel-panel h4,html[lang="fa"] .mode-name,html[lang="fa"] .travel-dist b{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400}
+html[lang="fa"] .mode-name{font-size:1.55rem}
+html[lang="fa"] .travel-panel h4{font-size:1.9rem}
 html[lang="fa"] h1{line-height:1.28}
 html[lang="fa"] h2{line-height:1.32}
 html[lang="fa"] h3{line-height:1.4}
@@ -615,6 +642,10 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
     <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
     <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 9 10h6l3.5 7.5"/><path d="M9 10 7.5 6H5"/><path d="M15 10l-1.5-4H11"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-moto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="16.5" r="3.5"/><circle cx="19" cy="16.5" r="3.5"/><path d="M5 16.5 8.5 9H13l2.5 4.5H19"/><path d="M13 9l-1.5-3.5H9"/><path d="M8.5 13.5h5l2 3"/><path d="M15.5 13.5 19 16.5"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="4" r="1.8"/><path d="M13 7.5 10.5 12l2.5 3 1 5.5"/><path d="M10.5 12 8 15l-2.5 4.5"/><path d="M12 9.5 9.5 11 7 10"/><path d="M12.5 9.8 15 11.5l2.5.5"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2.5-7.5L3 11z"/></symbol>
   </defs>
 </svg>
 
@@ -876,13 +907,43 @@ html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(16,10,5,.55)
             <h3><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="mapH">Find us on Main Bazaar Road</span></h3>
             <p data-i18n="mapP">We are on Main Bazaar Road, Taloqan, Takhar, Afghanistan — explore the map, or get directions straight to us.</p>
           </div>
-          <div class="map-cta">
-            <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;origin=Current+Location&amp;destination=36.73605,69.53451&amp;travelmode=driving" target="_blank" rel="noopener"><svg class="ic flip" aria-hidden="true"><use href="#i-arrow"/></svg> <span data-i18n="directionsBtn">Directions from my location</span></a>
-            <p class="map-note" data-i18n="directionsNote">Tap and Google Maps draws the route from where you are to Liora.</p>
-          </div>
         </div>
-        <div class="map-frame">
-          <iframe src="https://www.google.com/maps?q=36.73605,69.53451&amp;z=15&amp;output=embed" title="Map of Main Bazaar, Taloqan, Takhar, Afghanistan" data-i18n-title="mapTitle" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-layout">
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps?q=36.73605,69.53451&amp;z=15&amp;output=embed" title="Map of Main Bazaar, Taloqan, Takhar, Afghanistan" data-i18n-title="mapTitle" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="travel-panel">
+            <h4 data-i18n="travelH">How will you come?</h4>
+            <p class="travel-sub" data-i18n="travelSub">Tap a mode — Google Maps draws the exact route line from where you are to Liora, no need to ask anyone.</p>
+            <div class="mode-grid">
+              <a class="mode-card" data-mode="car" href="https://www.google.com/maps/dir/?api=1&amp;origin=Current+Location&amp;destination=36.73605,69.53451&amp;travelmode=driving" target="_blank" rel="noopener">
+                <span class="mode-ic"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
+                <span class="mode-name" data-i18n="modeCar">Car</span>
+                <span class="mode-time" data-mode-time="car"></span>
+              </a>
+              <a class="mode-card" data-mode="moto" href="https://www.google.com/maps/dir/?api=1&amp;origin=Current+Location&amp;destination=36.73605,69.53451&amp;travelmode=two-wheeler" target="_blank" rel="noopener">
+                <span class="mode-ic"><svg aria-hidden="true"><use href="#i-moto"/></svg></span>
+                <span class="mode-name" data-i18n="modeMoto">Motorcycle</span>
+                <span class="mode-time" data-mode-time="moto"></span>
+              </a>
+              <a class="mode-card" data-mode="bike" href="https://www.google.com/maps/dir/?api=1&amp;origin=Current+Location&amp;destination=36.73605,69.53451&amp;travelmode=bicycling" target="_blank" rel="noopener">
+                <span class="mode-ic"><svg aria-hidden="true"><use href="#i-bike"/></svg></span>
+                <span class="mode-name" data-i18n="modeBike">Bicycle</span>
+                <span class="mode-time" data-mode-time="bike"></span>
+              </a>
+              <a class="mode-card" data-mode="walk" href="https://www.google.com/maps/dir/?api=1&amp;origin=Current+Location&amp;destination=36.73605,69.53451&amp;travelmode=walking" target="_blank" rel="noopener">
+                <span class="mode-ic"><svg aria-hidden="true"><use href="#i-walk"/></svg></span>
+                <span class="mode-name" data-i18n="modeWalk">Walking</span>
+                <span class="mode-time" data-mode-time="walk"></span>
+              </a>
+            </div>
+            <button class="btn btn-gold calc-btn" id="calcBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-nav"/></svg> <span id="calcLabel">Calculate from my location</span></button>
+            <div class="travel-result" id="travelResult" role="status" aria-live="polite">
+              <div class="travel-dist"><b id="travelDist"></b><span data-i18n="distToLiora">to Liora</span></div>
+              <p class="travel-note" data-i18n="travelNote">Estimated time — tap a mode to see the exact route line in Google Maps.</p>
+            </div>
+            <p class="travel-err" id="travelErr" role="alert"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -1085,6 +1146,11 @@ en: {
   hoursD3:"Sunday", hoursT3:"12:00 PM – 9:30 PM",
   mapH:"Find us on Main Bazaar Road", mapP:"We are on Main Bazaar Road, Taloqan, Takhar, Afghanistan — explore the map, or get directions straight to us.",
   directionsBtn:"Directions from my location", directionsNote:"Tap and Google Maps draws the route from where you are to Liora.", mapTitle:"Map of Main Bazaar, Taloqan, Takhar, Afghanistan",
+  travelH:"How will you come?", travelSub:"Tap a mode — Google Maps draws the exact route line from where you are to Liora, no need to ask anyone.",
+  modeCar:"Car", modeMoto:"Motorcycle", modeBike:"Bicycle", modeWalk:"Walking",
+  tapForRoute:"Tap to see the route", calcBtn:"Calculate from my location", calcLoading:"Finding where you are…",
+  distToLiora:"to Liora", travelNote:"Estimated time — tap a mode to see the exact route line in Google Maps.",
+  travelErr:"We couldn't get your location. Allow location access and try again — or just tap a mode above and Google Maps will find you there.",
   footP:"Charcoal grill & kitchen serving family recipes since 2012. Dine in, pick up, or get it delivered hot.",
   footExplore:"Explore", footAbout:"About us", footSig:"Signature dishes", footReserve:"Reserve a table",
   footOrder:"Order", footOrderOnline:"Order online", footWaOrder:"WhatsApp ordering",
@@ -1164,6 +1230,11 @@ fa: {
   hoursD3:"یکشنبه", hoursT3:"۱۲:۰۰ ظهر تا ۹:۳۰ شب",
   mapH:"ما را در سرک بازار اصلی پیدا کنید", mapP:"ما در سرک بازار اصلی، تالقان، تخار، افغانستان هستیم — نقشه را ببینید یا مستقیم مسیر را تا پیش ما پیدا کنید.",
   directionsBtn:"مسیر از جای من تا لیورا", directionsNote:"بزن، نقشه از جای خودت تا لیورا خط مسیر می‌کشد.", mapTitle:"نقشهٔ بازار اصلی، تالقان، تخار، افغانستان",
+  travelH:"با چه می‌آیی؟", travelSub:"یک وسیله را بزن — نقشه از جای خودت تا لیورا خط دقیق مسیر را می‌کشد، بدون اینکه از کسی بپرسی.",
+  modeCar:"موتر", modeMoto:"موترسیکلت", modeBike:"بایسکل", modeWalk:"پیاده",
+  tapForRoute:"برای دیدن مسیر بزن", calcBtn:"از جای من حساب کن", calcLoading:"در حال پیدا کردن جای تو…",
+  distToLiora:"تا لیورا", travelNote:"زمان تقریبی است — یک وسیله را بزن تا خط دقیق مسیر در نقشه دیده شود.",
+  travelErr:"جای تو را پیدا نتوانستیم. اجازهٔ موقعیت را بده و دوباره کوشش کن — یا یک وسیله را در بالا بزن، نقشه خودش جای تو را پیدا می‌کند.",
   footP:"کباب و آشپزخانه‌ای با دستورهای خانوادگی از سال ۲۰۱۲. همین‌جا بخورید، تحویل بگیرید یا داغ به خانه‌تان می‌رسانیم.",
   footExplore:"بخش‌ها", footAbout:"دربارهٔ ما", footSig:"غذاهای ویژه", footReserve:"رزرو میز",
   footOrder:"سفارش", footOrderOnline:"سفارش آنلاین", footWaOrder:"سفارش با واتس‌اپ",
@@ -1344,6 +1415,7 @@ function applyLang(lang){
   renderSelects();
   renderCart();
   setOrderType(orderType);
+  if (typeof renderTravel === "function") renderTravel();
   Array.prototype.forEach.call(document.querySelectorAll("[data-count]"), function(el){
     var host = el.closest("[data-reveal]");
     if (host && host.classList.contains("in")){
@@ -1802,6 +1874,119 @@ $("reserveForm").addEventListener("submit", function(e){
   var box = $("confirmBox");
   box.style.display = "block";
   box.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block:"center" });
+});
+
+/* ---------- Travel panel: route modes + distance/time from my location ---------- */
+var LIORA_POS = { lat: 36.73605, lng: 69.53451 };
+var TRAVEL_MODES = [
+  { id: "car",  gmode: "driving",     speed: 30 },
+  { id: "moto", gmode: "two-wheeler", speed: 35 },
+  { id: "bike", gmode: "bicycling",   speed: 15 },
+  { id: "walk", gmode: "walking",     speed: 5 }
+];
+var travelState = { status: "idle", distKm: null, origin: null };
+
+function haversineKm(lat1, lng1, lat2, lng2){
+  var R = 6371, rad = Math.PI / 180;
+  var dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * rad) * Math.cos(lat2 * rad) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+function fmtDistance(km){
+  if (km < 1){
+    var m = Math.max(10, Math.round(km * 1000 / 10) * 10);
+    return fmtNum(m) + (LANG === "fa" ? " متر" : " m");
+  }
+  return fmtNum(km.toFixed(1)) + (LANG === "fa" ? " کیلومتر" : " km");
+}
+function fmtDuration(km, speedKmh){
+  var mins = Math.max(1, Math.round(km / speedKmh * 60));
+  var h = Math.floor(mins / 60), m = mins % 60;
+  if (LANG === "fa"){
+    if (!h) return fmtNum(m) + " دقیقه";
+    return fmtNum(h) + " ساعت" + (m ? " و " + fmtNum(m) + " دقیقه" : "");
+  }
+  if (!h) return m + " min";
+  return h + " h" + (m ? " " + m + " min" : "");
+}
+function modeHref(mode){
+  var origin = travelState.origin
+    ? travelState.origin.lat.toFixed(6) + "," + travelState.origin.lng.toFixed(6)
+    : "Current+Location";
+  return "https://www.google.com/maps/dir/?api=1&origin=" + origin +
+         "&destination=" + LIORA_POS.lat + "," + LIORA_POS.lng +
+         "&travelmode=" + mode.gmode;
+}
+function renderTravel(){
+  TRAVEL_MODES.forEach(function(mode){
+    var card = document.querySelector('.mode-card[data-mode="' + mode.id + '"]');
+    var slot = document.querySelector('[data-mode-time="' + mode.id + '"]');
+    if (!card || !slot) return;
+    card.href = modeHref(mode);
+    if (travelState.status === "ok" && travelState.distKm !== null){
+      slot.innerHTML = "";
+      slot.appendChild(document.createTextNode(fmtDuration(travelState.distKm, mode.speed)));
+      var small = document.createElement("small");
+      small.textContent = fmtDistance(travelState.distKm);
+      slot.appendChild(small);
+    } else {
+      slot.textContent = t("tapForRoute");
+    }
+  });
+  var btn = $("calcBtn"), label = $("calcLabel");
+  if (btn && label){
+    var loading = travelState.status === "loading";
+    btn.disabled = loading;
+    label.textContent = loading ? t("calcLoading") : t("calcBtn");
+    var spin = btn.querySelector(".calc-spin");
+    if (loading && !spin){
+      spin = document.createElement("span");
+      spin.className = "calc-spin";
+      spin.setAttribute("aria-hidden", "true");
+      btn.insertBefore(spin, btn.firstChild);
+    } else if (!loading && spin){
+      spin.remove();
+    }
+  }
+  var result = $("travelResult"), err = $("travelErr");
+  if (result){
+    var show = travelState.status === "ok" && travelState.distKm !== null;
+    result.classList.toggle("show", show);
+    if (show) $("travelDist").textContent = fmtDistance(travelState.distKm);
+  }
+  if (err){
+    err.classList.toggle("show", travelState.status === "error");
+    if (travelState.status === "error") err.textContent = t("travelErr");
+  }
+}
+Array.prototype.forEach.call(document.querySelectorAll(".mode-card"), function(card){
+  card.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".mode-card"), function(c){
+      c.classList.toggle("selected", c === card);
+    });
+  });
+});
+$("calcBtn").addEventListener("click", function(){
+  if (travelState.status === "loading") return;
+  if (!navigator.geolocation){
+    travelState.status = "error";
+    renderTravel();
+    return;
+  }
+  travelState.status = "loading";
+  renderTravel();
+  navigator.geolocation.getCurrentPosition(function(pos){
+    travelState.origin = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    var straight = haversineKm(pos.coords.latitude, pos.coords.longitude, LIORA_POS.lat, LIORA_POS.lng);
+    travelState.distKm = straight * 1.3; /* road estimate */
+    travelState.status = "ok";
+    renderTravel();
+  }, function(){
+    travelState.status = "error";
+    renderTravel();
+  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
 });
 
 /* ---------- Language switcher ---------- */
